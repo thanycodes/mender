@@ -2,7 +2,7 @@
 
 Self-healing web scrapers. You describe the data you want from a page, an LLM writes CSS-selector extraction rules **once**, and cheap deterministic code runs them on a schedule. The model is called again only when validation detects that the rules broke.
 
-> Status: **Phase 1, in progress.** Plain scraper with hand-written rules, Postgres, FastAPI and Next.js. No AI yet.
+> Status: **Phases 1 and 2, in progress.** Llama writes the extraction rules, you preview and approve them in the web app, and runs save records to Postgres. No scheduling or self-healing yet.
 
 The full design is in [`docs/MENDER_PROJECT_PLAN.md`](docs/MENDER_PROJECT_PLAN.md).
 

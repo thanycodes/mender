@@ -47,7 +47,7 @@ def test_invalid_css_is_fed_back() -> None:
     client, requests = fake_llama(bad_css, GOOD)
 
     assert generate_preview(PAGE, FIELDS, llm_client=client).attempts == 2
-    assert "not valid CSS" in requests[1]["messages"][-1]["content"]
+    assert "not a valid CSS selector" in requests[1]["messages"][-1]["content"]
 
 
 def test_gives_up_after_two_bad_rule_sets() -> None:

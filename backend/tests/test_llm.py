@@ -89,7 +89,7 @@ def test_missing_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
         (lambda r: r["fields"].pop("price"), "exactly"),
         (lambda r: r["fields"].update(isbn={"selector": "b", "type": "text"}), "exactly"),
         (lambda r: r["fields"]["price"].update(type="text"), "exactly"),
-        (lambda r: r.update(row_selector="  "), "empty"),
+        (lambda r: r.update(row_selector="  "), "valid CSS selector"),
         (lambda r: r.update(notes="hi"), "schema"),
     ],
 )

@@ -84,7 +84,22 @@ def test_text_collapses_whitespace_before_removing_prefix() -> None:
             ("fields", "title", "default"),
             "extra_forbidden",
         ),
-        ({"row_selector": "li", "fields": {}, "version": 1}, ("version",), "extra_forbidden"),
+        (
+            {"row_selector": "li", "fields": {"t": {"selector": "h3", "type": "text"}}, "v": 1},
+            ("v",),
+            "extra_forbidden",
+        ),
+        ({"row_selector": "li", "fields": {}}, ("fields",), "too_short"),
+        (
+            {"row_selector": "li[", "fields": {"title": {"selector": "h3", "type": "text"}}},
+            ("row_selector",),
+            "value_error",
+        ),
+        (
+            {"row_selector": "li", "fields": {"title": {"selector": " ", "type": "text"}}},
+            ("fields", "title", "selector"),
+            "value_error",
+        ),
     ],
 )
 def test_rules_reject_invalid_data(

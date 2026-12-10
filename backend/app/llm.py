@@ -94,8 +94,6 @@ def parse_rules(content: str, fields: list[FieldSpec]) -> Rules:
     got = {name: rule.type for name, rule in rules.fields.items()}
     if got != wanted:
         raise ValueError(f"Fields must be exactly {wanted}, got {got}")
-    if not rules.row_selector.strip() or any(not r.selector.strip() for r in rules.fields.values()):
-        raise ValueError("Selectors must not be empty")
     return rules
 
 

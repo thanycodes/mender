@@ -8,7 +8,6 @@ plain function, so the CLI and tests can call it directly.
 from dataclasses import dataclass, field
 
 import httpx
-from selectolax.lexbor import SelectolaxError
 
 from app import llm
 from app.fetch import fetch_html
@@ -31,10 +30,7 @@ class Preview:
 
 def _test_run(html: str, rules: Rules) -> list[dict]:
     """Run rules on the FULL page. Raises ValueError so llm.py can feed problems back."""
-    try:
-        rows = extract(html, rules)
-    except SelectolaxError as exc:
-        raise ValueError(f"A selector is not valid CSS: {exc}") from exc
+    rows = extract(html, rules)  # Selectors were already checked when `Rules` was built.
     if not rows:
         raise ValueError(f"row_selector {rules.row_selector!r} matched no elements on the page")
     return rows
